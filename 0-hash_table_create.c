@@ -8,24 +8,24 @@
  */
 hash_table_t *hash_table_create(unsigned long int size)
 {
-	hash_table_t *ht;
+	hash_table_t *t;
 	unsigned long int i;
 
-	ht = malloc(sizeof(hash_table_t));
-	if (!ht)
+	t = malloc(sizeof(hash_table_t));
+	if (!t)
 	return (NULL);
 
-ht->size = size;
-ht->array = malloc(sizeof(hash_node_t *) * size);
-if (!ht->array)
+t->size = size;
+t->array = malloc(sizeof(hash_node_t *) * size);
+if (!t->array)
 	{
-	free(ht);
+	free(t);
 	return (NULL);
 	}
 
 	for (i = 0; i < size; i++)
-	ht->array[i] = NULL;
+	t->array[i] = NULL;
 
-	return (ht);
+	return (t);
 }
 
